@@ -304,21 +304,23 @@ def projects():
 
 
 def extras():
-    c = Canvas(850, 56, "Featured projects")
-    c.text(425, 38, "Featured projects", 24, INK, "h", "middle")
+    c = Canvas(850, 96, "Featured projects")
+    c.text(425, 58, "Featured projects", 24, INK, "h", "middle")
     for x, col, d in [(290, AQUA, 0), (560, VIOLET, 1.5)]:
-        sparkle(c, x, 29, 9, col, d)
+        sparkle(c, x, 49, 9, col, d)
     c.css.append(TWINKLE)
     # heading sits in its own navy pill so it reads on light theme too
-    c.body.insert(0, f'<rect x="255" y="4" width="340" height="50" rx="25" fill="{BG}" stroke="{EDGE}"/>')
+    c.body.insert(0, f'<rect x="255" y="24" width="340" height="50" rx="25" fill="{BG}" stroke="{EDGE}"/>')
     c.save("projects.svg")
     for slug, label, col in [("linkedin", "LinkedIn", BLUE), ("telegram", "Telegram", AQUA), ("repos", "All repositories", VIOLET)]:
-        c = Canvas(200, 44, label)
+        c = Canvas(200, 76, label)
+        c.add('<g transform="translate(0 16)">')
         c.rect(1, 1, 198, 42, PANEL, 21, col)
         w = c.width(label, 15, "s")
         c.add(f'<circle class="tw" cx="{100-w/2-9:.1f}" cy="22" r="4" fill="{col}"/>')
         c.text(108, 27, label, 15, INK, "s", "middle")
         c.css.append(TWINKLE)
+        c.add("</g>")
         c.save(f"l-{slug}.svg")
     c = Canvas(850, 120, "Thanks for visiting")
     c.frame()
@@ -334,16 +336,17 @@ def extras():
 def readme():
     gh = f"https://github.com/{USER}"
     img = lambda n, alt, w="100%": f'<img src="./assets/{n}.svg" width="{w}" alt="{alt}">'
-    out = ['<div align="center">', "", img("header", "Fatemeh Sadat Chavoshi, computer science student"),
-           f'<a href="https://www.linkedin.com/in/fatemehschavoshi/">{img("l-linkedin","LinkedIn","150")}</a>',
-           f'<a href="https://t.me/fatemehschavoshi">{img("l-telegram","Telegram","150")}</a>',
-           f'<a href="{gh}?tab=repositories">{img("l-repos","All repositories","150")}</a>', "<br><br>",
-           img("about", "About me"), "<br><br>", img("stack", "Toolkit"), "<br><br>",
-           f'<a href="{gh}">{img("activity","GitHub activity")}</a>', "<br><br>", img("projects", "Featured projects"), ""]
+    p = lambda x: f"<p>{x}</p>"
+    link = lambda url, n, alt: f'<a href="{url}">{img(n, alt, "150")}</a>'
+    out = ['<div align="center">', "", p(img("header", "Fatemeh Sadat Chavoshi, computer science student")),
+           p(" ".join([link("https://www.linkedin.com/in/fatemehschavoshi/", "l-linkedin", "LinkedIn"),
+                       link("https://t.me/fatemehschavoshi", "l-telegram", "Telegram"),
+                       link(f"{gh}?tab=repositories", "l-repos", "All repositories")])),
+           p(img("about", "About me")), p(img("stack", "Toolkit")),
+           p(f'<a href="{gh}">{img("activity", "GitHub activity")}</a>'), p(img("projects", "Featured projects"))]
     for i in range(0, len(PROJECTS), 2):
-        pair = " ".join(f'<a href="{gh}/{p[0]}">{img("p-"+p[0], p[1], "49%")}</a>' for p in PROJECTS[i:i+2])
-        out.append(f"<p>{pair}</p>")
-    out += ["", img("footer", "Thanks for visiting"), "", "</div>", ""]
+        out.append(p(" ".join(f'<a href="{gh}/{q[0]}">{img("p-"+q[0], q[1], "49%")}</a>' for q in PROJECTS[i:i+2])))
+    out += [p(img("footer", "Thanks for visiting")), "", "</div>", ""]
     (ROOT / "README.md").write_text("\n".join(out), encoding="utf-8")
 
 
