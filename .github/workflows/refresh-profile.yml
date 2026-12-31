@@ -7,9 +7,8 @@ on:
   push:
     branches: [main]
     paths:
-      - 'scripts/refresh_nocturne.py'
-      - 'scripts/render_nocturne.py'
-      - 'scripts/nocturne_design.py'
+      - 'scripts/refresh_velvet.py'
+      - 'scripts/velvet_design.py'
       - 'scripts/calendar_data.py'
       - '.github/workflows/refresh-profile.yml'
 
@@ -23,27 +22,22 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
       - name: Check out profile repository
         uses: actions/checkout@v4
-      - name: Install animation render tools
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq inkscape ffmpeg imagemagick
-      - name: Refresh public activity animation
+      - name: Update real public activity
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 scripts/refresh_nocturne.py
-      - name: Save updated public activity
+        run: python3 scripts/refresh_velvet.py
+      - name: Save updated activity
         shell: bash
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/nocturne/activity.gif assets/nocturne/activity.svg assets/nocturne/public-snapshot.json
+          git add assets/velvet/activity.svg assets/velvet/public-snapshot.json
           if git diff --cached --quiet; then
-            echo "Profile data is unchanged."
             exit 0
           fi
-          git commit -m "chore: refresh profile activity"
+          git commit -m "chore: refresh public profile activity"
           git push

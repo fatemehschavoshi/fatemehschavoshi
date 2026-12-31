@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="372" height="86" viewBox="0 0 372 86" role="img" aria-label="ThesisHub"><title>ThesisHub</title><defs>
+<linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0d1117"/><stop offset="1" stop-color="#121924"/></linearGradient>
+<linearGradient id="warm" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#202b3b"/><stop offset="1" stop-color="#372230"/></linearGradient>
+<clipPath id="portrait-clip"><rect x="25" y="48" width="148" height="148" rx="11"/></clipPath>
+</defs><style>
+@keyframes accentBreath {0%,100%{opacity:.68} 46%,72%{opacity:1}}
+@keyframes nameTint {0%,100%{fill:#a0c2e6} 45%,72%{fill:#d2a0b1}}
+@keyframes portraitHue {0%,100%{filter:hue-rotate(0deg) saturate(.86)} 45%,70%{filter:hue-rotate(54deg) saturate(.90)}}
+@keyframes outlineBreath {0%,100%{stroke:#35465c} 45%,72%{stroke:#87516a}}
+.soft {animation:accentBreath 12s ease-in-out infinite;}
+.name-tint {animation:nameTint 12s ease-in-out infinite;}
+.avatar {animation:portraitHue 14s ease-in-out infinite;}
+.outline-pulse {animation:outlineBreath 12s ease-in-out infinite;}
+@media (prefers-reduced-motion:reduce) {.soft,.name-tint,.avatar,.outline-pulse{animation:none !important;}}
+</style><rect x="0.8" y="0.8" width="370.4" height="84.4" rx="10" fill="url(#paper)" stroke="#303b4a" /><rect x="11" y="10" width="40" height="40" rx="7" fill="url(#warm)" stroke="#303b4a" class="outline-pulse"/><g transform="translate(21 20) scale(0.8333)" ><path d="M3 5c4-1 7 0 9 2v13c-2-2-5-3-9-2zm18 0c-4-1-7 0-9 2v13c2-2 5-3 9-2z" fill="none" stroke="#a0c2e6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><text x="62" y="27" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" fill="#edf0f5" text-anchor="start" >ThesisHub</text><text x="62" y="45" font-family="Arial,Helvetica,sans-serif" font-size="12.8" font-weight="600" fill="#a0c2e6" text-anchor="start" >Python · Flask</text><text x="13" y="70" font-family="Arial,Helvetica,sans-serif" font-size="14.1" font-weight="400" fill="#aeb9ca" text-anchor="start" >Thesis management web app &amp; CLI</text><text x="355" y="70" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700" fill="#a0c2e6" text-anchor="end" class="soft" style="animation-delay:-3.0s">↗</text></svg>
