@@ -6,12 +6,12 @@ import json
 import os
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
-from dashboard_design import *
+from signature_design import *
 from calendar_data import fetch_calendar,summarize
 
 USERNAME = "fatemehschavoshi"
 BASE = "https://api.github.com"
-COLORS=[TEAL,BLUE,MINT,AMBER,"#c6d5e4"]
+COLORS=[CYAN,BLUE,MINT,LAV,"#cad6e5"]
 
 def api(path, token=""):
     headers={"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","User-Agent":"fatemeh-profile-stats"}
@@ -59,68 +59,77 @@ def collect(token=""):
                 calendar=fetch_calendar(USERNAME,now.date()),stamp=now.strftime("%Y-%m-%d %H:%M UTC"),initial=False)
 
 def render(data):
-    w,h=960,525
-    b=shell(w,h)+title_line(24,32,"GitHub activity","Public repository statistics & visible contributions")
-    # Summary metrics share the same MATRA-inspired card treatment.
-    for i,(key,name,kind,c) in enumerate([("repos","Public repositories","folder",TEAL),("followers","Followers","users",BLUE),("stars","Stars on own projects","star",AMBER)]):
-        x=22+307*i
-        b+=card(x,65,302,65,"url(#tile)",10)
-        b+=rect(x+12,76,40,40,"#234052","none",8)+icon(kind,x+17,81,c,.93)
+    w,h=960,484
+    b=shell(w,h)+label(22,27,"activity / github overview")
+    for i,(key,name,kind,c) in enumerate([("repos","Public repositories","folder",CYAN),("followers","Followers","users",BLUE),("stars","Stars on own projects","star",LAV)]):
+        x=18+309*i
+        b+=card(x,42,304,65,"url(#card)",9)
+        b+=f'<g class="stat-icon" style="animation-delay:{i*.65}s">'+icon(kind,x+17,57,c,1.0)+'</g>'
         val=data.get(key)
-        b+=text(x+63,96,"—" if val is None else f"{val:,}",25,INK,700)+text(x+63,116,name,12.5,MUTED)
-    b+=card(22,142,916,213,"#16283a",12)
-    days=data.get("calendar") or []
-    total,active,best=summarize(days)
+        b+=text(x+62,72,"—" if val is None else f"{val:,}",26,INK,700)+text(x+62,93,name,12.3,MUTED)
+    b+=card(18,119,924,207,"#111b28",10)
+    days=data.get("calendar") or [];total,active,best=summarize(days)
     if days:
         start=date.fromisoformat(days[0]["date"]);end=date.fromisoformat(days[-1]["date"])
-        b+=text(40,170,f"{total:,} contributions",20,INK,700)
-        b+=text(40,190,f"{start.strftime('%d %b %Y')} – {end.strftime('%d %b %Y')}  ·  last {len(days)} days",12,MUTED)
-        b+=text(915,169,f"{active} active days",14,TEAL,700,"end")
-        b+=text(915,190,f"{best}-day longest streak",12,MUTED,500,"end")
+        b+=text(34,145,f"{total:,} contributions",19,INK,700)
+        b+=text(34,165,f"{start.strftime('%d %b %Y')} – {end.strftime('%d %b %Y')}  ·  {len(days)} days",11.7,MUTED)
+        b+=text(926,145,f"{active} active days",14,CYAN,700,"end")
+        b+=text(926,165,f"{best}-day longest streak",12,LAV,500,"end")
         week0=start-timedelta(days=(start.weekday()+1)%7)
-        palette=["#2b3e50","#235c65","#2b9187","#54bfad","#9ee6cf"]
-        sx=73;sy=212;step_x=15.9;step_y=15.8;size=12.7
-        used_months=set()
+        palette=["#233142","#284d68","#397d9b","#6eb7c9","#acdadb"]
+        sx,sy,dx,dy,size=69,187,16.0,15.8,12.6
+        months=set()
         for d in days:
             day=date.fromisoformat(d["date"]);diff=(day-week0).days;col=diff//7;row=diff%7
-            xx=sx+col*step_x;yy=sy+row*step_y
-            b+=f'<rect x="{xx:.1f}" y="{yy:.1f}" width="{size}" height="{size}" rx="3" fill="{palette[d["level"]]}"><title>{d["date"]}: {d["count"]} contributions</title></rect>'
+            xx=sx+col*dx; yy=sy+row*dy
+            b+=f'<rect x="{xx:.1f}" y="{yy:.1f}" width="{size}" height="{size}" rx="2.5" fill="{palette[d["level"]]}"><title>{d["date"]}: {d["count"]} contributions</title></rect>'
+            if d["level"]>=3:
+                b+=f'<rect class="heat-twinkle" style="animation-delay:{(col+row)*.13:.2f}s" x="{xx-.5:.1f}" y="{yy-.5:.1f}" width="{size+1}" height="{size+1}" rx="2.5" fill="none" stroke="{LAV}" stroke-width=".8"/>'
             key=(day.year,day.month)
-            if key not in used_months:
-                used_months.add(key)
-                b+=text(xx,207,day.strftime("%b"),10.5,MUTED)
-        for row,name in [(1,"Mon"),(3,"Wed"),(5,"Fri")]:b+=text(40,sy+row*step_y+10,name,10.5,MUTED)
-        last=(end-week0).days;xx=sx+(last//7)*step_x;yy=sy+(last%7)*step_y
-        b+=f'<rect x="{xx-1:.1f}" y="{yy-1:.1f}" width="{size+2}" height="{size+2}" rx="3" stroke="{TEAL}" stroke-width="1.4" fill="none"><animate attributeName="opacity" values=".5;1;.5" dur="3s" repeatCount="indefinite"/></rect>'
-        b+=text(40,338,"Click to open GitHub’s interactive activity view",11.5,MUTED)
-        b+=text(756,338,"Less",11,MUTED)
-        for i,c in enumerate(palette):b+=rect(790+i*17,327,12,12,c,"none",3)
-        b+=text(883,338,"More",11,MUTED)
-    else:
-        b+=text(480,235,"Annual contribution calendar not available yet",17,MUTED,600,"middle")
-    b+=card(22,369,450,125,"url(#tile)",11)+card(484,369,454,125,"url(#tile)",11)
-    b+=text(38,394,"Language mix",16,INK,700)+text(38,411,"Primary language · owned non-fork projects",11,MUTED)
+            if key not in months:months.add(key);b+=text(xx,182,day.strftime("%b"),10.5,MUTED)
+        for row,n in [(1,"Mon"),(3,"Wed"),(5,"Fri")]:b+=text(33,sy+row*dy+10,n,10.5,MUTED)
+        b+=text(34,311,"Click to explore the interactive contribution calendar",11.5,MUTED)
+        b+=text(761,311,"Less",11,MUTED)
+        for i,c in enumerate(palette):b+=rect(796+i*17,300,12,12,c,"none",2)
+        b+=text(891,311,"More",11,MUTED)
+    else:b+=text(480,222,"Annual contribution calendar is unavailable",15,MUTED,500,"middle")
+    b+=card(18,338,450,116,"url(#card)",10)+card(480,338,462,116,"url(#card)",10)
+    b+=text(34,360,"Language mix",15.5,INK,700)+text(34,377,"Primary language · public, non-fork projects",11,MUTED)
     languages=Counter(data.get("languages") or {});total_lang=sum(languages.values())
     top=languages.most_common(4);rest=total_lang-sum(n for _,n in top)
     if rest:top.append(("Other",rest))
     if total_lang:
-        x=38
+        x=34
         for i,(name,n) in enumerate(top):
             width=n/total_lang*417
-            b+=rect(x,421,width,10,COLORS[i],"none",3);x+=width
+            b+=rect(x,387,width,10,COLORS[i],"none",3)
+            b+=f'<rect class="lang-pulse" style="animation-delay:{i*.5}s" x="{x:.1f}" y="387" width="{width:.1f}" height="10" rx="3" fill="white" opacity="0"/>'
+            x+=width
         for i,(name,n) in enumerate(top):
-            col=i%2;row=i//2;x=38+col*211;y=449+row*15
-            b+=dot(x+4,y-4,3.5,COLORS[i])+text(x+13,y,name[:18],11.3,MUTED)+text(x+195,y,f"{100*n/total_lang:.0f}%",11.3,INK,600,"end")
-    else:b+=text(247,457,"No language data",12,MUTED,400,"middle")
-    b+=text(500,394,"Latest public project updates",16,INK,700)+text(922,413,"UTC DATE",10.5,MUTED,600,"end",True)
+            col=i%2;row=i//2;x=34+col*211;y=415+row*15
+            b+=dot(x+4,y-4,3.4,COLORS[i])+text(x+13,y,name[:18],11.3,MUTED)+text(x+195,y,f"{100*n/total_lang:.0f}%",11.3,INK,600,"end")
+    else:b+=text(243,419,"No language data",12,MUTED,400,"middle")
+    b+=text(496,360,"Latest public project updates",15.5,INK,700)
+    b+=text(926,378,"UTC DATE",10.4,MUTED,600,"end",True)
     recent=data.get("recent") or []
     for i,r in enumerate(recent[:3]):
-        y=435+i*20;c=[TEAL,BLUE,MINT][i]
-        b+=dot(505,y-4,3.3,c)+text(517,y,r["name"][:34],11.7,INK,600,mono=True)+text(922,y,r["date"],11.3,MUTED,400,"end",True)
-    if not recent:b+=text(710,454,"No recent public project dates",12,MUTED,400,"middle")
-    b+=dot(27,510,3.2,TEAL)+text(38,514,("Verified snapshot · " if data.get("initial") else "Updated · ")+data.get("stamp",""),11.5,MUTED,400,mono=True)
-    b+=text(933,514,"Daily refresh via GitHub Actions",11.5,MUTED,400,"end")
-    return svg(w,h,"Public GitHub overview and rolling annual contribution heatmap",b)
+        y=398+i*20;c=[CYAN,BLUE,LAV][i]
+        b+=f'<g class="stat-icon" style="animation-delay:{i*.5}s">'+dot(501,y-4,3.4,c)+'</g>'
+        b+=text(513,y,r["name"][:34],11.8,INK,600,mono=True)+text(926,y,r["date"],11.3,MUTED,400,"end",True)
+    if not recent:b+=text(711,413,"No recent public project dates",12,MUTED,400,"middle")
+    b+=dot(25,469,3.2,CYAN)+text(35,473,("Verified snapshot · " if data.get("initial") else "Updated · ")+data.get("stamp",""),11.4,MUTED,400,mono=True)
+    b+=text(934,473,"Daily refresh via GitHub Actions",11.4,MUTED,400,"end")
+    # SVG animations use stable values; only accents gently pulse. No disappearing text.
+    css="""<style>
+    .stat-icon { animation: accentBreath 3.2s ease-in-out infinite; }
+    .heat-twinkle { opacity:.12; animation: dayShine 5.5s ease-in-out infinite; }
+    .lang-pulse { animation: languageGlow 6s ease-in-out infinite; }
+    @keyframes accentBreath { 0%,100%{opacity:.64} 50%{opacity:1} }
+    @keyframes dayShine { 0%,65%,100%{opacity:.12} 82%{opacity:.9} }
+    @keyframes languageGlow { 0%,70%,100%{opacity:0} 82%{opacity:.18} }
+    @media (prefers-reduced-motion: reduce){ .stat-icon,.heat-twinkle,.lang-pulse{animation:none;} }
+    </style>"""
+    return svg(w,h,"GitHub statistics and annual contribution heatmap",b).replace("</defs>","</defs>"+css,1)
 
 def main():
     parser=argparse.ArgumentParser()
