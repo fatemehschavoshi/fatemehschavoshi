@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="36" viewBox="0 0 760 36" role="img" aria-label="Projects"><title>Projects</title><defs>
-<linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0d1117"/><stop offset="1" stop-color="#121924"/></linearGradient>
-<linearGradient id="warm" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#202b3b"/><stop offset="1" stop-color="#372230"/></linearGradient>
-<clipPath id="portrait-clip"><rect x="25" y="48" width="148" height="148" rx="11"/></clipPath>
-</defs><rect x="0.8" y="0.8" width="758.4" height="34.4" rx="10" fill="url(#paper)" stroke="#303b4a" /><g transform="translate(16 8) scale(0.7917)" ><path d="M8 5L3 12l5 7M16 5l5 7-5 7M14 3l-4 18" fill="none" stroke="#d2a0b1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><text x="44" y="24" font-family="Arial,Helvetica,sans-serif" font-size="18.5" font-weight="700" fill="#edf0f5" text-anchor="start" >Projects</text><text x="742" y="24" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="400" fill="#aeb9ca" text-anchor="end" >10 public repositories</text></svg>

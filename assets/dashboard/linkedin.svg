@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="132" height="37" viewBox="0 0 132 37" role="img" aria-label="LinkedIn"><title>LinkedIn</title><defs>
-<linearGradient id="surface" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#142333"/><stop offset=".62" stop-color="#15263b"/><stop offset="1" stop-color="#142e39"/></linearGradient>
-<linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#22354a"/><stop offset="1" stop-color="#192b3d"/></linearGradient>
-<linearGradient id="accent"><stop stop-color="#92c9f9"/><stop offset="1" stop-color="#72e0cf"/></linearGradient>
-<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#172a3b" stop-opacity=".95"/><stop offset=".21" stop-color="#172a3b" stop-opacity="0"/><stop offset=".79" stop-color="#172a3b" stop-opacity="0"/><stop offset="1" stop-color="#172a3b" stop-opacity=".95"/></linearGradient>
-<radialGradient id="aura"><stop stop-color="#366e9b" stop-opacity=".36"/><stop offset="1" stop-color="#366e9b" stop-opacity="0"/></radialGradient>
-<radialGradient id="aura2"><stop stop-color="#1c918f" stop-opacity=".23"/><stop offset="1" stop-color="#1c918f" stop-opacity="0"/></radialGradient>
-<pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" stroke="#aacfff" stroke-opacity=".04" fill="none"/></pattern>
-</defs><rect x="0.5" y="0.5" width="131" height="36" rx="9" fill="#203348" stroke="#344a60" /><g transform="translate(10 7) scale(0.7)" stroke="#91baff" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 7h11v11M25 7 11 21M21 20v5H7V11h5"/></g><text x="39" y="23" font-family="Arial,Helvetica,sans-serif" font-size="12.8" font-weight="600" fill="#91baff" text-anchor="start">LinkedIn</text></svg>
