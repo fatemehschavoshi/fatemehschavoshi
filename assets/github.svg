@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="156" height="30" viewBox="0 0 156 30" role="img" aria-label="GITHUB"><title>GITHUB</title><defs>
+<linearGradient id="paper" x2="1" y2="1"><stop stop-color="#130e25"/><stop offset="1" stop-color="#231736"/></linearGradient>
+<linearGradient id="accent"><stop stop-color="#ff94d0"/><stop offset="1" stop-color="#b5a1ff"/></linearGradient>
+<pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" stroke="#bba7ff" stroke-opacity=".05" fill="none"/></pattern>
+<pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#0e0b1a" opacity=".11"/></pattern>
+</defs><path d="M5 1H151V5H155V25H151V29H5V25H1V5H5Z" fill="#221833" stroke="#554477" stroke-width="1"/><text x="78.0" y="20" font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="600" fill="#bba7ff" text-anchor="middle">GITHUB / profile</text></svg>
