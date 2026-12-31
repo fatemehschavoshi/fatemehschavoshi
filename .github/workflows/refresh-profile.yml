@@ -7,7 +7,9 @@ on:
   push:
     branches: [main]
     paths:
-      - 'scripts/**'
+      - 'scripts/refresh_atelier.py'
+      - 'scripts/atelier_design.py'
+      - 'scripts/calendar_data.py'
       - '.github/workflows/refresh-profile.yml'
 
 permissions:
@@ -24,19 +26,19 @@ jobs:
     steps:
       - name: Check out profile repository
         uses: actions/checkout@v4
-      - name: Refresh public GitHub statistics
+      - name: Refresh public profile data
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 scripts/update_stats.py
-      - name: Save updated graphics
+        run: python3 scripts/refresh_atelier.py
+      - name: Save updated profile graphics
         shell: bash
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/stats.svg
+          git add assets/atelier/overview.svg assets/atelier/calendar.svg assets/atelier/public-snapshot.json
           if git diff --cached --quiet; then
-            echo "Dashboard is unchanged."
+            echo "Profile data is unchanged."
             exit 0
           fi
-          git commit -m "chore: refresh public profile metrics"
+          git commit -m "chore: refresh public profile data"
           git push
