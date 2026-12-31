@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./assets/hero.svg" width="100%" alt="Pixel-art reinterpretation of Fatemeh's GitHub avatar beside Fatemeh Sadat Chavoshi — Computer Science Student interested in software, AI, networks and embedded systems." />
+<img src="./assets/hero.gif" width="100%" alt="Animated pixel-art reinterpretation of Fatemeh's GitHub avatar beside Fatemeh Sadat Chavoshi — Computer Science Student interested in software, AI, networks and embedded systems." />
 
 <a href="https://www.linkedin.com/in/fatemehschavoshi/"><img src="./assets/linkedin.svg" alt="LinkedIn" height="31" /></a>
 <a href="https://t.me/fatemehschavoshi"><img src="./assets/telegram.svg" alt="Telegram" height="31" /></a>
@@ -8,11 +8,13 @@
 
 </div>
 
-<img src="./assets/tech.svg" width="100%" alt="Software development: Python, C#, JavaScript, ASP.NET Core, Flask, Razor Pages and Git. Machine learning: scikit-learn, SVM, HOG and evaluation. Networks: Mininet, Ryu, OVS, OpenFlow, SDN, TCP, BGP and OSPF. Embedded systems: STM32, C and ARM Cortex-M." />
+<img src="./assets/tech.gif" width="100%" alt="Software development: Python, C#, JavaScript, ASP.NET Core, Flask, Razor Pages and Git. Machine learning: scikit-learn, SVM, HOG and evaluation. Networks: Mininet, Ryu, OVS, OpenFlow, SDN, TCP, BGP and OSPF. Embedded systems: STM32, C and ARM Cortex-M." />
 
 <img src="./assets/projects-heading.svg" width="100%" alt="Selected public projects" />
 
 <div align="center">
+<a href="https://github.com/fatemehschavoshi/matra"><img src="./assets/matra.svg" width="49%" alt="MATRA: scientific article study and review, PDF annotation, study tracking and supervisor review in ASP.NET Core Razor Pages" /></a>
+<a href="https://github.com/fatemehschavoshi/reqlang"><img src="./assets/reqlang.svg" width="49%" alt="ReqLang: Python DSL for requirements definition, interpreter, dependencies, acceptance criteria and reports" /></a>
 <a href="https://github.com/fatemehschavoshi/cat-dog-svm-classifier"><img src="./assets/cat-dog-svm-classifier.svg" width="49%" alt="Cat vs Dog Classifier: SVM, HOG, grid search and baseline comparison" /></a>
 <a href="https://github.com/fatemehschavoshi/stm32-thermal-protection-system"><img src="./assets/stm32-thermal-protection-system.svg" width="49%" alt="STM32 Thermal Protection: embedded C, ARM assembly and fault detection" /></a>
 <a href="https://github.com/fatemehschavoshi/tcp-fairness-rtt-analysis"><img src="./assets/tcp-fairness-rtt-analysis.svg" width="49%" alt="TCP Fairness and RTT: shared bottleneck analysis in Mininet and Ryu" /></a>
@@ -23,4 +25,4 @@
 
 <img src="./assets/stats.svg" width="100%" alt="GitHub statistics, public repository language mix and recent public events. See the dated snapshot or most recent daily sync." />
 
-<sub>Statistics are refreshed daily by GitHub Actions. Language mix counts the primary language of owned, non-fork public repositories, excluding this profile repository. Activity covers the public events returned by GitHub, not the complete contribution calendar.</sub>
+<sub>Statistics are refreshed daily by GitHub Actions. Language mix counts the primary language of owned, non-fork public repositories, excluding this profile repository. Activity covers the public events returned by GitHub, not the complete contribution calendar. Latest pushes show the public repository's pushed-at date.</sub>

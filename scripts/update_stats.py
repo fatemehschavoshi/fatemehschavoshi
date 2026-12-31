@@ -61,10 +61,11 @@ def collect(token=""):
     return dict(repos=int(user["public_repos"]),followers=int(user["followers"]),
                 stars=sum(int(r.get("stargazers_count",0)) for r in original),
                 languages=dict(languages),lang_note="Own non-fork repos · primary language",
+                recent=[{"name":r["name"],"date":(r.get("pushed_at") or "")[:10],"language":r.get("language") or "Mixed"} for r in sorted(original,key=lambda r:r.get("pushed_at") or "",reverse=True) if r.get("pushed_at")][:3],
                 activity=activity,stamp=now.strftime("%Y-%m-%d %H:%M UTC"),initial=False)
 
 def render(data):
-    w,h=960,328
+    w,h=960,469
     b=shell(w,h)+label(26,34,"gh profile --stats")
     b+=txt(934,34,"SNAPSHOT" if data.get("initial") else "DAILY SYNC",12,MUTED,600,"end",True)
     for i,(key,name,c) in enumerate([("repos","Public repositories",TEAL),("followers","Followers",LILAC),("stars","Stars on own repos",CORAL)]):
@@ -72,6 +73,7 @@ def render(data):
         b+=rect(x,49,296,77,"#1a1531",LINE,13)
         val=data.get(key)
         b+=txt(x+15,84,"—" if val is None else f"{val:,}",29,c,700)+txt(x+15,109,name,14,MUTED)
+        b+=sprite(["terminal","heart","star"][i],x+247,68,c,3)
     b+=rect(22,140,452,150,"#1a1531",LINE,13)
     b+=rect(486,140,452,150,"#1a1531",LINE,13)
     b+=txt(37,163,"Language mix",17,INK,700)+txt(37,182,data["lang_note"],11,MUTED)
@@ -111,9 +113,26 @@ def render(data):
                 b+=rect(x,261-bar,22,bar,LILAC if i%2==0 else CORAL,"none",0)
                 b+=txt(x+11,257-bar,str(n),10,INK,600,"middle",True)
         b+=txt(506,278,"11 weeks ago",11,MUTED)+txt(914,278,"This week",11,MUTED,400,"end")
+    b+=step(22,302,916,129,"#1a1531",LINE,7)
+    b+=txt(37,326,"Latest public repository pushes",17,INK,700)
+    b+=txt(918,326,"DATE (UTC)",11,MUTED,600,"end",True)
+    recent=data.get("recent") or []
+    if recent:
+        for i,r in enumerate(recent):
+            y=350+i*28
+            c=[TEAL,LILAC,CORAL][i]
+            if i<2: b+=line(48,y+2,48,y+20,"#5a477b",1.5)
+            b+=rect(44,y-10,8,8,c,"none",0)
+            n=r["name"];n=n if len(n)<52 else n[:49]+"…"
+            b+=txt(65,y,n,14,INK,600,mono=True)
+            lang=r.get("language","")
+            b+=txt(727,y,lang[:22],12,c,600,"end")
+            b+=txt(919,y,r["date"],12,MUTED,400,"end",True)
+    else:
+        b+=txt(480,382,"No recent public repository push dates available",14,MUTED,400,"middle")
     stamp=data.get("stamp","")
-    b+=circle(29,309,3,TEAL if not data.get("initial") else CORAL)
-    b+=txt(39,313,"Initial snapshot · "+stamp if data.get("initial") else "Updated · "+stamp,12,MUTED,400,mono=True)
+    b+=circle(29,451,3,TEAL if not data.get("initial") else CORAL)
+    b+=txt(39,455,"Initial snapshot · "+stamp if data.get("initial") else "Updated · "+stamp,12,MUTED,400,mono=True)
     return svg(w,h,"GitHub metrics and public activity",b)
 
 def main():
