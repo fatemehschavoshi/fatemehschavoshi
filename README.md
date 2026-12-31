@@ -1,28 +1,50 @@
-<div align="center">
+<p align="center">
+  <img src="./assets/navy/hero.gif" width="100%" alt="Fatemeh Sadat Chavoshi — Computer Science Student. Animated pixel avatar and a typing code window." />
+</p>
 
-<img src="./assets/hero.gif" width="100%" alt="Animated pixel-art reinterpretation of Fatemeh's GitHub avatar beside Fatemeh Sadat Chavoshi — Computer Science Student interested in software, AI, networks and embedded systems." />
+<p align="center">
+  <a href="https://www.linkedin.com/in/fatemehschavoshi/"><img height="35" src="./assets/navy/linkedin.svg" alt="LinkedIn" /></a>
+  <a href="https://t.me/fatemehschavoshi"><img height="35" src="./assets/navy/telegram.svg" alt="Telegram" /></a>
+  <a href="https://github.com/fatemehschavoshi/fatemehschavoshi"><img height="35" src="./assets/navy/github.svg" alt="Profile source" /></a>
+</p>
 
-<a href="https://www.linkedin.com/in/fatemehschavoshi/"><img src="./assets/linkedin.svg" alt="LinkedIn" height="31" /></a>
-<a href="https://t.me/fatemehschavoshi"><img src="./assets/telegram.svg" alt="Telegram" height="31" /></a>
-<a href="https://github.com/fatemehschavoshi"><img src="./assets/github.svg" alt="GitHub" height="31" /></a>
+## Tech stack
 
-</div>
+<img src="./assets/navy/skills.gif" width="100%" alt="Software: Python, C#, JavaScript, ASP.NET Core, Razor Pages, Flask and Git. AI: Scikit-learn, SVM, HOG, Logistic Regression and model evaluation. Networks: Mininet, Ryu, OpenFlow, OVS, TCP, BGP and OSPF. Embedded: STM32, C, ARM Cortex-M and fault detection. Games: Unity 6, C#, 3D gameplay, physics and UI." />
 
-<img src="./assets/tech.gif" width="100%" alt="Software development: Python, C#, JavaScript, ASP.NET Core, Flask, Razor Pages and Git. Machine learning: scikit-learn, SVM, HOG and evaluation. Networks: Mininet, Ryu, OVS, OpenFlow, SDN, TCP, BGP and OSPF. Embedded systems: STM32, C and ARM Cortex-M." />
+## Featured projects
 
-<img src="./assets/projects-heading.svg" width="100%" alt="Selected public projects" />
+<p align="center">
+  <a href="https://github.com/fatemehschavoshi/matra"><img src="./assets/navy/matra.gif" width="48%" alt="MATRA — scientific article study and review with ASP.NET Core Razor Pages." /></a>
+  <a href="https://github.com/fatemehschavoshi/reqlang"><img src="./assets/navy/reqlang.gif" width="48%" alt="ReqLang — requirements specification DSL and Python interpreter." /></a>
+</p>
 
-<div align="center">
-<a href="https://github.com/fatemehschavoshi/matra"><img src="./assets/matra.svg" width="49%" alt="MATRA: scientific article study and review, PDF annotation, study tracking and supervisor review in ASP.NET Core Razor Pages" /></a>
-<a href="https://github.com/fatemehschavoshi/reqlang"><img src="./assets/reqlang.svg" width="49%" alt="ReqLang: Python DSL for requirements definition, interpreter, dependencies, acceptance criteria and reports" /></a>
-<a href="https://github.com/fatemehschavoshi/cat-dog-svm-classifier"><img src="./assets/cat-dog-svm-classifier.svg" width="49%" alt="Cat vs Dog Classifier: SVM, HOG, grid search and baseline comparison" /></a>
-<a href="https://github.com/fatemehschavoshi/stm32-thermal-protection-system"><img src="./assets/stm32-thermal-protection-system.svg" width="49%" alt="STM32 Thermal Protection: embedded C, ARM assembly and fault detection" /></a>
-<a href="https://github.com/fatemehschavoshi/tcp-fairness-rtt-analysis"><img src="./assets/tcp-fairness-rtt-analysis.svg" width="49%" alt="TCP Fairness and RTT: shared bottleneck analysis in Mininet and Ryu" /></a>
-<a href="https://github.com/fatemehschavoshi/sdn-link-aggregation"><img src="./assets/sdn-link-aggregation.svg" width="49%" alt="SDN Link Aggregation: OpenFlow SELECT groups and OVS" /></a>
-<a href="https://github.com/fatemehschavoshi/bgp-path-vector-routing-sdn"><img src="./assets/bgp-path-vector-routing-sdn.svg" width="49%" alt="BGP Path Vector Routing over SDN: path selection, loop detection and rerouting" /></a>
-<a href="https://github.com/fatemehschavoshi/ThesisHub_CLI_API_Final"><img src="./assets/ThesisHub_CLI_API_Final.svg" width="49%" alt="ThesisHub: modular thesis management system with Flask and CLI" /></a>
-</div>
+## More projects
 
-<img src="./assets/stats.svg" width="100%" alt="GitHub statistics, public repository language mix and recent public events. See the dated snapshot or most recent daily sync." />
+<p align="center">
+  <a href="https://github.com/fatemehschavoshi/ThesisHub_CLI_API_Final"><img src="./assets/navy/ThesisHub_CLI_API_Final.svg" width="48%" alt="ThesisHub — Thesis management web app and CLI." /></a>
+  <a href="https://github.com/fatemehschavoshi/cat-dog-svm-classifier"><img src="./assets/navy/cat-dog-svm-classifier.svg" width="48%" alt="Cat vs Dog Classifier — image classification using SVM and HOG." /></a>
+</p>
 
-<sub>Statistics are refreshed daily by GitHub Actions. Language mix counts the primary language of owned, non-fork public repositories, excluding this profile repository. Activity covers the public events returned by GitHub, not the complete contribution calendar. Latest pushes show the public repository's pushed-at date.</sub>
+<p align="center">
+  <a href="https://github.com/fatemehschavoshi/tcp-fairness-rtt-analysis"><img src="./assets/navy/tcp-fairness-rtt-analysis.svg" width="48%" alt="TCP Fairness and RTT — shared bottleneck experiment." /></a>
+  <a href="https://github.com/fatemehschavoshi/sdn-link-aggregation"><img src="./assets/navy/sdn-link-aggregation.svg" width="48%" alt="SDN Link Aggregation — OpenFlow and OVS throughput experiment." /></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/fatemehschavoshi/bgp-path-vector-routing-sdn"><img src="./assets/navy/bgp-path-vector-routing-sdn.svg" width="48%" alt="BGP Path Vector over SDN — routing simulation." /></a>
+  <a href="https://github.com/fatemehschavoshi/stm32-thermal-protection-system"><img src="./assets/navy/stm32-thermal-protection-system.svg" width="48%" alt="STM32 Thermal Protection — embedded fault detection." /></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/fatemehschavoshi/roll-a-ball-obstacle-challenge"><img src="./assets/navy/roll-a-ball-obstacle-challenge.gif" width="48%" alt="Roll-a-Ball — Unity 6 and C# obstacle-course game." /></a>
+  <a href="https://github.com/fatemehschavoshi/the-lightkeepers"><img src="./assets/navy/the-lightkeepers.gif" width="48%" alt="The Lightkeepers — Unity 6 adventure-platformer prototype." /></a>
+</p>
+
+<p align="center"><a href="https://github.com/fatemehschavoshi?tab=repositories">View all repositories</a></p>
+
+## GitHub overview
+
+<img src="./assets/stats.svg" width="100%" alt="Public repositories, followers, stars, language mix by primary language of owned non-fork projects and the most recently updated public repositories." />
+
+<sub>Public metrics refresh daily through GitHub Actions. The language mix excludes this profile repository; the native GitHub contribution graph appears below.</sub>
